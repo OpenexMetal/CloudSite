@@ -1,0 +1,8 @@
+node_modules/
+public/
+.wrangler/
+.dev.vars*
+.env*
+wrangler.jsonc
+mailer/wrangler.jsonc
+mailer/.dev.vars*
