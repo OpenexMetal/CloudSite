@@ -59,7 +59,8 @@ body{color:var(--ink)}
 .under,.after a,.films a,.aoi-home .film-link{font-size:.94rem;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
 .ink .under{color:#fff}
 .machine-info details{font-size:.9rem;margin-top:1rem;width:100%}
-.machine-info details a{display:block;padding:.48rem 0}
+.machine-info details > summary + a{margin-block-start:.55rem}
+.machine-info details > a{display:block;padding-block:.48rem;line-height:1.45}
 .aoi-home summary{cursor:pointer;font-weight:560;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.55rem}
 .aoi-home summary::-webkit-details-marker{display:none}
 .aoi-home main details>summary:after{content:"+";color:var(--red);font-size:1.24rem;font-weight:450;flex:none}
