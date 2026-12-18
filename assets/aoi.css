@@ -66,7 +66,7 @@ body{color:var(--ink)}
 .part-list{margin-top:2.3rem;gap:1rem}
 .part-list a{border:1px solid var(--line);padding:1.3rem;display:grid;gap:1.15rem;align-content:start;font-size:1.14rem;font-weight:580}
 .part-list img{width:100%;height:clamp(7rem,10.5vw,10rem);object-fit:contain}
-.part-list a:hover,.case-list a:hover,.updates a:hover,.aoi-home summary:hover,.machine-info details a:hover{color:var(--red);border-color:var(--red)}
+.part-list a:hover,.case-list a:hover,.updates a:hover,.aoi-home summary:hover,.machine-info details a:hover{color:var(--red-hover);border-color:var(--red)}
 .library,.company-links>details{border-block:1px solid var(--line);margin-top:2rem;padding:1.1rem 0}
 .library.b-apps details{border-top:1px solid var(--line);padding:1rem 0;margin-top:1rem}
 .library.b-apps .inspect-grid{margin:1.5rem 0}
@@ -161,7 +161,7 @@ body{color:var(--ink)}
 .aoi-home .eyebrow{overflow-wrap:anywhere}
 .library.b-apps>summary{background:transparent;padding:0}
 .aoi-home .library.b-apps details>summary{padding:.8rem 1rem}
-.aoi-home main .library a:hover{color:var(--red)}
+.aoi-home main .library a:hover{color:var(--red-hover)}
 
 .aoi-home main :target{scroll-margin-top:calc(var(--mast-height,5rem) + 1rem)}
 .aoi-home .machine-info details a:hover,.aoi-footer a:hover{text-decoration:underline}
@@ -183,7 +183,7 @@ body{color:var(--ink)}
 .resource-reading .resource-index h3{font-size:1.1rem;line-height:1.4}
 .resource-reading .resource-index p{max-width:75ch;margin:.4rem 0}
 .resource-reading .resource-index span{font-size:.9rem;color:var(--soft)}
-.resource-reading .resource-index a:hover h3{color:var(--red);text-decoration:underline}
+.resource-reading .resource-index a:hover h3{color:var(--red-hover);text-decoration:underline}
 .resource-reading .lead{font-size:1.08rem}
 .resource-reading .story-list,.resource-reading .faq-list{margin-top:1.8rem}
 
@@ -195,7 +195,7 @@ body{color:var(--ink)}
 #exhibitions .event-row time{color:var(--red)}
 #exhibitions .event-row p,#exhibitions .event-stand{color:var(--soft);font-size:1rem;line-height:1.5}
 #exhibitions .event-row h3 a{color:var(--ink)}
-#exhibitions .event-row h3 a:hover,#exhibitions .event-row h3 a:focus-visible{color:var(--red)}
+#exhibitions .event-row h3 a:hover,#exhibitions .event-row h3 a:focus-visible{color:var(--red-hover)}
 #exhibitions .event-stand{text-align:right}
 #exhibitions .exhibition-archive{margin-top:0;background:var(--deep);color:#fff}
 #exhibitions .exhibition-archive a,#exhibitions .exhibition-archive h3{color:#fff}
@@ -222,9 +222,9 @@ body{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.hero-photo{transition:none}}
 body,button,input,textarea,select{font-family:Inter,Roboto,Arial,"Microsoft YaHei",Helvetica,"Source Han Sans",sans-serif}
 body main :is(a.under,a.text-link,.after a,.films a,.case-trail a,.rfq-person a,.case-reading a,a.film-link,a.case-jump){color:var(--red);text-decoration-color:currentColor;border-color:currentColor;text-underline-offset:.22em}
-body main .ink a.under{color:white}
+body main .ink a.under{color:var(--red-light)}
 body main a:not(.button):hover{color:var(--red-hover);text-decoration:underline;text-underline-offset:.22em}
-body main .ink a:not(.button):hover,.aoi-footer a:hover{color:var(--red-light)}
+body main :is(.ink,.case-videos) a:not(.button):hover,.aoi-footer a:hover{color:var(--red-light)}
 body #main details>summary{position:relative;display:block;list-style:none;padding-inline-end:2.4rem;cursor:pointer}
 #main summary::-webkit-details-marker{display:none}
 body #main details>summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:1.6rem;height:1.6rem;margin:0;padding:0;line-height:1;font-size:1.4rem;font-weight:500;color:var(--red);float:none;border:0}

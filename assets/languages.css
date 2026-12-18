@@ -43,7 +43,7 @@ html:not([lang=en]) .button{white-space:normal;text-align:center}
 .platform p{max-width:none}
 .platform details summary{display:inline-flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:600;color:white;cursor:pointer;list-style:none;padding:.5rem 0}
 .platform summary::-webkit-details-marker{display:none}
-.platform summary:after{content:"";width:.45rem;height:.45rem;border:solid #f57780;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.platform summary:after{content:"";width:.45rem;height:.45rem;border:solid var(--red-light);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .platform details[open] summary:after{transform:rotate(225deg)}
 .platform details:not([open]) summary span+span,.platform details[open] summary span:first-child{display:none}
 .platform details summary:hover{text-decoration:underline;text-underline-offset:.24em}
