@@ -3,10 +3,13 @@
 body{color:var(--ink)}
 .scope{max-width:92rem}
 .mast{background:white;border-bottom:1px solid #19273114;box-shadow:none}
-.mast nav a,.mast nav a[aria-current],.mast nav a:hover{background:transparent;color:var(--ink);padding:.86rem .78rem;font-weight:530}
-.mast nav a[aria-current],.mast nav a:hover{box-shadow:inset 0 -2px var(--red);color:var(--red)}
-.mast nav .quote-nav,.mast nav .quote-nav:hover{background:var(--red);color:white;padding:.86rem 1.1rem;margin-left:.65rem}
-.mast nav .quote-nav:hover,.aoi-home .cta-quote:hover{background:var(--red)}
+.mast nav a{background:transparent;color:var(--ink);padding:.86rem .78rem;font-weight:530;box-shadow:inset 0 -2px transparent;transition:box-shadow .15s}
+.mast nav a[aria-current]:where(:not(.quote-nav)){box-shadow:inset 0 -2px var(--red)}
+.mast nav .quote-nav{background:var(--red);color:white;padding:.86rem 1.1rem;margin-left:.65rem}
+@media(hover:hover){
+ .mast nav a:where(:not(.quote-nav)):hover{box-shadow:inset 0 -2px var(--red)}
+}
+@media(prefers-reduced-motion:reduce){.mast nav a{transition:none}}
 .mast .wordmark img{width:clamp(8rem,14vw,11.6rem)}
 .mast .locale summary:after,.play:before,.play:after,.play{display:none}
 .mast .locale summary{list-style:none}
@@ -22,7 +25,6 @@ body{color:var(--ink)}
 .aoi-home .wash{background:var(--wash)}
 .eyebrow{display:flex;align-items:center;gap:.7rem;font-size:.78rem;line-height:1.42;font-weight:650;letter-spacing:.095em;text-transform:uppercase;margin-bottom:1.2rem}
 .eyebrow:before{content:"";width:.58rem;height:.58rem;border-radius:50%;background:var(--red);flex:none}
-.ink .eyebrow:before,.aoi-hero .eyebrow:before{background:var(--red-bright)}
 .aoi-hero{background:#0d1720;color:white;isolation:isolate;position:relative;overflow:hidden}
 .aoi-hero:before,.aoi-hero:after{content:"";position:absolute;inset:0;z-index:-1}
 .aoi-hero:before{left:31%;background:url(openex/openex-glass-disc-station.jpg) center 54%/cover no-repeat;filter:saturate(.76)}
@@ -84,6 +86,7 @@ body{color:var(--ink)}
 #company .company-links>details{margin:0;border-bottom:0}
 #company .company-links>details:last-child{border-bottom:1px solid var(--line)}
 .company-links summary{margin:0}
+.company-links summary+p{margin-top:.85rem}
 .steps{gap:0}
 .steps div{border-top:1px solid #adb9c2;padding:1.45rem 1.4rem 0 0}
 .steps b{font-size:1.55rem;font-weight:500}
@@ -97,7 +100,7 @@ body{color:var(--ink)}
 .aoi-footer a{display:block;line-height:1.5;margin:.58rem 0;overflow-wrap:anywhere}
 .aoi-footer a:hover{text-decoration:underline}
 .aoi-footer small{display:block;border-top:1px solid #ffffff30;padding-top:1.5rem;color:#bac5cb}
-.case-overview h1,.reading h1,.rfq-intro h1{border-top:3px solid var(--red);padding-top:1rem}
+.case-intro .case-trail{margin-bottom:clamp(1.35rem,2.5vw,2.4rem)}
 .case-overview h1{font-size:clamp(2.1rem,4.4vw,4.2rem)}
 .feature-list article,.case-film,.connector-examples article,.connector-examples article>div{display:flex;flex-direction:column;align-items:stretch}
 .connector-examples article>div{flex:1;align-items:flex-start}
@@ -175,7 +178,7 @@ body{color:var(--ink)}
 /* Match the page grid and heading scale on the resource hub and its articles. */
 .scope.resource-reading{max-width:92rem;padding-block:clamp(1.65rem,3.1vw,3rem) clamp(3rem,5vw,5rem)}
 .resource-reading .case-trail{margin-bottom:1.5rem}
-.resource-reading h1{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.12;max-width:30ch;padding-top:0;border:0}
+.resource-reading h1{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.12;max-width:30ch}
 .resource-reading h2{font-size:clamp(1.25rem,1.75vw,1.6rem);line-height:1.25}
 .resource-reading>.resource-index{margin-top:1rem}
 .resource-reading>h2{margin-top:2rem}
@@ -223,8 +226,8 @@ body{color:var(--ink)}
 body,button,input,textarea,select{font-family:Inter,Roboto,Arial,"Microsoft YaHei",Helvetica,"Source Han Sans",sans-serif}
 body main :is(a.under,a.text-link,.after a,.films a,.case-trail a,.rfq-person a,.case-reading a,a.film-link,a.case-jump){color:var(--red);text-decoration-color:currentColor;border-color:currentColor;text-underline-offset:.22em}
 body main .ink a.under{color:var(--red-light)}
-body main a:not(.button):hover{color:var(--red-hover);text-decoration:underline;text-underline-offset:.22em}
-body main :is(.ink,.case-videos) a:not(.button):hover,.aoi-footer a:hover{color:var(--red-light)}
+body main a:not(.button,.cta-quote):hover{color:var(--red-hover);text-decoration:underline;text-underline-offset:.22em}
+body main :is(.ink,.case-videos) a:not(.button,.cta-quote):hover,.aoi-footer a:hover{color:var(--red-light)}
 body #main details>summary{position:relative;display:block;list-style:none;padding-inline-end:2.4rem;cursor:pointer}
 #main summary::-webkit-details-marker{display:none}
 body #main details>summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:1.6rem;height:1.6rem;margin:0;padding:0;line-height:1;font-size:1.4rem;font-weight:500;color:var(--red);float:none;border:0}
@@ -243,8 +246,13 @@ body #main details[open]>summary:after{content:"−"}
 #main .feature-gallery img{border:0;aspect-ratio:1.3;object-fit:contain;display:block}
 .aoi-footer address{font-style:normal;line-height:1.7;color:#c1cdd6}
 .foot-base{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #ffffff38;gap:.8rem;padding-top:1.45rem}
+.aoi-footer .foot-base :is(small,.to-top){font-size:.75rem}
 .aoi-footer .foot-base small{padding:0;border:0}
 .foot-base a.to-top{margin:0 0 0 auto;text-align:right;color:#bac5cb}
+@media(max-width:760px){
+ .foot-base{flex-direction:column;text-align:center}
+ .foot-base a.to-top{margin:0;text-align:center}
+}
 .machine-detail>.scope{padding-block:clamp(2.5rem,6vw,6rem);overflow-wrap:anywhere}
 .machine-intro,.machine-tables,.machine-detail .related,.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,5rem);align-items:center}
 .machine-intro h1{color:var(--ink);font-size:clamp(2rem,3.7vw,4rem);line-height:1.1;margin:1rem 0}
@@ -254,6 +262,8 @@ body #main details[open]>summary:after{content:"−"}
 .machine-detail .trial,.evidence{background:var(--wash);padding:clamp(1rem,3vw,3rem);margin:3rem 0}
 .machine-detail h2{font-size:clamp(1.4rem,2vw,2rem);margin:0 0 1rem}
 .machine-tables,.machine-detail .related{align-items:start}
+.machine-detail .related > div{display:grid;justify-items:start;gap:.65rem}
+.machine-detail .related h2{margin-bottom:.35rem}
 .spec-grid{width:100%;border-collapse:collapse;text-align:left;margin:1.5rem 0;table-layout:fixed;overflow-wrap:anywhere}
 .spec-grid caption{text-align:left;font-weight:600;margin-bottom:1rem}
 .spec-grid :is(th,td){padding:.85rem .6rem;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
@@ -275,6 +285,19 @@ body #main details[open]>summary:after{content:"−"}
 .family-cards a span{display:block;margin-top:.45rem;color:var(--soft);font-size:1rem;font-weight:400;line-height:1.5}
 
 body .cta-quote:is(.button,.inquiry-link){border:0;box-shadow:none}
+#technology a.under{color:#dce4e9}
+#technology a.under:is(:hover,:focus-visible){color:white}
 #technology .study figure{margin:0}
+#technology .study img{aspect-ratio:1.65;object-position:center}
+.case-evidence .pair{aspect-ratio:auto;align-items:center;gap:clamp(.65rem,1.1vw,1rem);border:0;background:transparent}
+.case-evidence .pair img{height:auto;aspect-ratio:1.65;object-fit:contain;object-position:center}
+.case-evidence .pair .part{background:white;mix-blend-mode:normal}
+.case-evidence .pair .result{background:transparent}
+.case-evidence .case-single img{height:auto;object-fit:contain;object-position:center}
+/* Trim capture margins while keeping the inspection annotations in view. */
+:is(#technology .study,.case-evidence) img[src$="/washer-burr.webp"]{object-view-box:inset(2% 2.3% 0 0)}
+.case-evidence img[src$="/washers.webp"]{object-view-box:inset(5% 0 0)}
+:is(#technology .study,.case-evidence) img[src$="/piston-pin-diameter.webp"]{object-view-box:inset(1% 0 0)}
+.case-evidence img[src$="/torsion-thread.webp"]{object-view-box:inset(4% 0 0)}
 #technology .study figcaption{font-size:.94rem;color:#dce4e9;line-height:1.45;margin-top:.75rem;overflow-wrap:anywhere}
 @media(max-width:540px){#technology .study{grid-template-columns:1fr;width:min(100%,368px);margin-inline:auto}}

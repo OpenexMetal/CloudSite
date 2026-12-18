@@ -18,9 +18,7 @@ html:not([lang=en]) .button{white-space:normal;text-align:center}
 .mast{position:sticky;top:0;z-index:25;box-shadow:0 2px 9px #102b3710}
 .mast-inner{min-height:4.8rem;height:auto;gap:clamp(.7rem,1.6vw,1.6rem);padding-block:.72rem;flex-wrap:nowrap}
 .mast nav{display:flex;gap:.35rem;flex-basis:auto;order:0}
-.mast nav a{display:flex;align-items:center;justify-content:center;text-align:center;background:#eff1f3;color:#293942;border-radius:0;padding:.69rem clamp(.65rem,1.12vw,1.18rem);line-height:1.25;font-size:clamp(.82rem,1.06vw,.95rem);transition:background .15s,color .15s}
-.mast nav a:hover{background:#e3e8eb;color:var(--red)}
-.mast nav a[aria-current]{background:var(--red);color:white}
+.mast nav a{display:flex;align-items:center;justify-content:center;text-align:center;background:#eff1f3;color:#293942;border-radius:0;padding:.69rem clamp(.65rem,1.12vw,1.18rem);line-height:1.25;font-size:clamp(.82rem,1.06vw,.95rem)}
 .mast .wordmark{flex:none;margin-right:auto}
 .locale img{width:1.22rem;height:1.22rem;border-radius:50%;box-shadow:0 0 0 1px #16252b21}
 .locale div a{display:flex;align-items:center;gap:.65rem}

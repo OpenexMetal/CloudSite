@@ -47,7 +47,6 @@ p { font-size: 1rem; line-height: 1.6; color: var(--soft); }
 .mast nav { display: flex; align-items: center; gap: clamp(1.15rem, 2.5vw, 2.6rem); }
 .mast nav a, .nav-contact { font-size: .91rem; font-weight: 590; }
 .mast nav a { padding-block: .8rem; }
-.mast nav a:hover { color: var(--red); }
 .nav-contact { display: inline-flex; align-items: center; justify-content: center; padding: .68rem 1.12rem; white-space: nowrap; }
 
 .hero {
@@ -505,7 +504,6 @@ footer { background:var(--dark); color:#e1e7e8; }
 /* Use the same color for an action wherever a visitor encounters it. */
 .cta-quote {
   --action-fill: var(--red);
-  --action-hover: var(--red);
   --action-pressed: var(--red-hover);
 }
 .cta-contact {
@@ -525,7 +523,7 @@ footer { background:var(--dark); color:#e1e7e8; }
 .systems .cta-contact { --action-edge: #94a8b4; }
 .case-videos .cta-quote { --action-edge: var(--red-light); }
 @media (hover: hover) {
-  :is(.cta-quote, .cta-contact):not(:disabled):hover {
+  .cta-contact:not(:disabled):hover {
     background-color: var(--action-hover);
     border-color: var(--action-edge, var(--action-hover));
   }
